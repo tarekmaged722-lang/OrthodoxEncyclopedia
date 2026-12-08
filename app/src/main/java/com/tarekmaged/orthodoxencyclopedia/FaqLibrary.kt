@@ -116,7 +116,7 @@ fun FaqLibraryScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
         } else {
             val entry = selected!!
-            FavoriteToggle("faq:${'
+            FavoriteToggle("faq:" + entry.id, entry.question)
             Text(entry.category, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
             Text(entry.question, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
             Card(Modifier.fillMaxWidth().padding(top = 12.dp)) {
