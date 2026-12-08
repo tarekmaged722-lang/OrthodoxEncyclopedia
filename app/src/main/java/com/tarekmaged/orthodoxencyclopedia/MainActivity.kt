@@ -97,6 +97,8 @@ private fun OrthodoxApp() {
                     )
                 } else if (selected == 1) {
                     BibleLibraryScreen(Modifier.padding(padding))
+                } else if (selected == 2) {
+                    FavoritesLibraryScreen(Modifier.padding(padding))
                 } else when (selected) {
                     3 -> Column(Modifier.fillMaxSize().padding(padding).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         Text("الإعدادات", style = MaterialTheme.typography.headlineSmall)
