@@ -202,7 +202,7 @@ fun BibleLibraryScreen(modifier: Modifier = Modifier) {
                 }
             } else {
                 val chapter = selectedChapter!!
-                FavoriteToggle("bible:${'
+                FavoriteToggle("bible:" + book.id + ":" + chapter, book.name + " — الإصحاح " + chapter)
                 val reference = chapterReference(book.id, chapter)
                 var note by remember(book.id, chapter) {
                     mutableStateOf(preferences.getString(notePreferenceKey(book.id, chapter), "") ?: "")
