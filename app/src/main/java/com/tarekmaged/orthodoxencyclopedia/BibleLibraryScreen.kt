@@ -202,6 +202,331 @@ fun BibleLibraryScreen(modifier: Modifier = Modifier) {
                 }
             } else {
                 val chapter = selectedChapter!!
+                FavoriteToggle("bible:${'
+                val reference = chapterReference(book.id, chapter)
+                var note by remember(book.id, chapter) {
+                    mutableStateOf(preferences.getString(notePreferenceKey(book.id, chapter), "") ?: "")
+                }
+                var isBookmarked by remember(book.id, chapter, bookmarksRevision) {
+                    mutableStateOf(reference in savedChapters)
+                }
+                var noteSaved by remember(book.id, chapter) { mutableStateOf(false) }
+
+                Text(
+                    "الإصحاح $chapter",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 12.dp, bottom = 8.dp)
+                )
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        "سيظهر نص الإصحاح هنا بعد ربط ترجمة عربية مرخّصة وتوثيق مصدرها. يمكنك حاليًا حفظ ملاحظاتك الشخصية ووضع علامة مرجعية للإصحاح.",
+                        modifier = Modifier.padding(16.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = { if (chapter > 1) selectedChapter = chapter - 1 },
+                        enabled = chapter > 1,
+                        modifier = Modifier.weight(1f)
+                    ) { Text("السابق") }
+                    OutlinedButton(
+                        onClick = { if (chapter < book.chapterCount) selectedChapter = chapter + 1 },
+                        enabled = chapter < book.chapterCount,
+                        modifier = Modifier.weight(1f)
+                    ) { Text("التالي") }
+                }
+                OutlinedTextField(
+                    value = note,
+                    onValueChange = {
+                        note = it
+                        noteSaved = false
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                    label = { Text("ملاحظاتي على الإصحاح") },
+                    minLines = 3
+                )
+                Button(
+                    onClick = {
+                        preferences.edit()
+                            .putString(notePreferenceKey(book.id, chapter), note.trim())
+                            .apply()
+                        noteSaved = true
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                ) { Text("حفظ الملاحظة") }
+                if (noteSaved) {
+                    Text(
+                        "تم حفظ ملاحظتك على هذا الجهاز.",
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+                OutlinedButton(
+                    onClick = {
+                        val updated = preferences.getStringSet(BOOKMARKS_KEY, emptySet())
+                            .orEmpty().toMutableSet()
+                        if (isBookmarked) updated.remove(reference) else updated.add(reference)
+                        preferences.edit().putStringSet(BOOKMARKS_KEY, updated).apply()
+                        isBookmarked = !isBookmarked
+                        bookmarksRevision++
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                ) {
+                    Text(if (isBookmarked) "إزالة من المحفوظات" else "إضافة إلى المحفوظات")
+                }
+            }
+        }
+    }
+}
+}{book.id}:${'
+                val reference = chapterReference(book.id, chapter)
+                var note by remember(book.id, chapter) {
+                    mutableStateOf(preferences.getString(notePreferenceKey(book.id, chapter), "") ?: "")
+                }
+                var isBookmarked by remember(book.id, chapter, bookmarksRevision) {
+                    mutableStateOf(reference in savedChapters)
+                }
+                var noteSaved by remember(book.id, chapter) { mutableStateOf(false) }
+
+                Text(
+                    "الإصحاح $chapter",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 12.dp, bottom = 8.dp)
+                )
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        "سيظهر نص الإصحاح هنا بعد ربط ترجمة عربية مرخّصة وتوثيق مصدرها. يمكنك حاليًا حفظ ملاحظاتك الشخصية ووضع علامة مرجعية للإصحاح.",
+                        modifier = Modifier.padding(16.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = { if (chapter > 1) selectedChapter = chapter - 1 },
+                        enabled = chapter > 1,
+                        modifier = Modifier.weight(1f)
+                    ) { Text("السابق") }
+                    OutlinedButton(
+                        onClick = { if (chapter < book.chapterCount) selectedChapter = chapter + 1 },
+                        enabled = chapter < book.chapterCount,
+                        modifier = Modifier.weight(1f)
+                    ) { Text("التالي") }
+                }
+                OutlinedTextField(
+                    value = note,
+                    onValueChange = {
+                        note = it
+                        noteSaved = false
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                    label = { Text("ملاحظاتي على الإصحاح") },
+                    minLines = 3
+                )
+                Button(
+                    onClick = {
+                        preferences.edit()
+                            .putString(notePreferenceKey(book.id, chapter), note.trim())
+                            .apply()
+                        noteSaved = true
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                ) { Text("حفظ الملاحظة") }
+                if (noteSaved) {
+                    Text(
+                        "تم حفظ ملاحظتك على هذا الجهاز.",
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+                OutlinedButton(
+                    onClick = {
+                        val updated = preferences.getStringSet(BOOKMARKS_KEY, emptySet())
+                            .orEmpty().toMutableSet()
+                        if (isBookmarked) updated.remove(reference) else updated.add(reference)
+                        preferences.edit().putStringSet(BOOKMARKS_KEY, updated).apply()
+                        isBookmarked = !isBookmarked
+                        bookmarksRevision++
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                ) {
+                    Text(if (isBookmarked) "إزالة من المحفوظات" else "إضافة إلى المحفوظات")
+                }
+            }
+        }
+    }
+}
+}chapter", "${'
+                val reference = chapterReference(book.id, chapter)
+                var note by remember(book.id, chapter) {
+                    mutableStateOf(preferences.getString(notePreferenceKey(book.id, chapter), "") ?: "")
+                }
+                var isBookmarked by remember(book.id, chapter, bookmarksRevision) {
+                    mutableStateOf(reference in savedChapters)
+                }
+                var noteSaved by remember(book.id, chapter) { mutableStateOf(false) }
+
+                Text(
+                    "الإصحاح $chapter",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 12.dp, bottom = 8.dp)
+                )
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        "سيظهر نص الإصحاح هنا بعد ربط ترجمة عربية مرخّصة وتوثيق مصدرها. يمكنك حاليًا حفظ ملاحظاتك الشخصية ووضع علامة مرجعية للإصحاح.",
+                        modifier = Modifier.padding(16.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = { if (chapter > 1) selectedChapter = chapter - 1 },
+                        enabled = chapter > 1,
+                        modifier = Modifier.weight(1f)
+                    ) { Text("السابق") }
+                    OutlinedButton(
+                        onClick = { if (chapter < book.chapterCount) selectedChapter = chapter + 1 },
+                        enabled = chapter < book.chapterCount,
+                        modifier = Modifier.weight(1f)
+                    ) { Text("التالي") }
+                }
+                OutlinedTextField(
+                    value = note,
+                    onValueChange = {
+                        note = it
+                        noteSaved = false
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                    label = { Text("ملاحظاتي على الإصحاح") },
+                    minLines = 3
+                )
+                Button(
+                    onClick = {
+                        preferences.edit()
+                            .putString(notePreferenceKey(book.id, chapter), note.trim())
+                            .apply()
+                        noteSaved = true
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                ) { Text("حفظ الملاحظة") }
+                if (noteSaved) {
+                    Text(
+                        "تم حفظ ملاحظتك على هذا الجهاز.",
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+                OutlinedButton(
+                    onClick = {
+                        val updated = preferences.getStringSet(BOOKMARKS_KEY, emptySet())
+                            .orEmpty().toMutableSet()
+                        if (isBookmarked) updated.remove(reference) else updated.add(reference)
+                        preferences.edit().putStringSet(BOOKMARKS_KEY, updated).apply()
+                        isBookmarked = !isBookmarked
+                        bookmarksRevision++
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                ) {
+                    Text(if (isBookmarked) "إزالة من المحفوظات" else "إضافة إلى المحفوظات")
+                }
+            }
+        }
+    }
+}
+}{book.name} — الإصحاح ${'
+                val reference = chapterReference(book.id, chapter)
+                var note by remember(book.id, chapter) {
+                    mutableStateOf(preferences.getString(notePreferenceKey(book.id, chapter), "") ?: "")
+                }
+                var isBookmarked by remember(book.id, chapter, bookmarksRevision) {
+                    mutableStateOf(reference in savedChapters)
+                }
+                var noteSaved by remember(book.id, chapter) { mutableStateOf(false) }
+
+                Text(
+                    "الإصحاح $chapter",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 12.dp, bottom = 8.dp)
+                )
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        "سيظهر نص الإصحاح هنا بعد ربط ترجمة عربية مرخّصة وتوثيق مصدرها. يمكنك حاليًا حفظ ملاحظاتك الشخصية ووضع علامة مرجعية للإصحاح.",
+                        modifier = Modifier.padding(16.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = { if (chapter > 1) selectedChapter = chapter - 1 },
+                        enabled = chapter > 1,
+                        modifier = Modifier.weight(1f)
+                    ) { Text("السابق") }
+                    OutlinedButton(
+                        onClick = { if (chapter < book.chapterCount) selectedChapter = chapter + 1 },
+                        enabled = chapter < book.chapterCount,
+                        modifier = Modifier.weight(1f)
+                    ) { Text("التالي") }
+                }
+                OutlinedTextField(
+                    value = note,
+                    onValueChange = {
+                        note = it
+                        noteSaved = false
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                    label = { Text("ملاحظاتي على الإصحاح") },
+                    minLines = 3
+                )
+                Button(
+                    onClick = {
+                        preferences.edit()
+                            .putString(notePreferenceKey(book.id, chapter), note.trim())
+                            .apply()
+                        noteSaved = true
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                ) { Text("حفظ الملاحظة") }
+                if (noteSaved) {
+                    Text(
+                        "تم حفظ ملاحظتك على هذا الجهاز.",
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+                OutlinedButton(
+                    onClick = {
+                        val updated = preferences.getStringSet(BOOKMARKS_KEY, emptySet())
+                            .orEmpty().toMutableSet()
+                        if (isBookmarked) updated.remove(reference) else updated.add(reference)
+                        preferences.edit().putStringSet(BOOKMARKS_KEY, updated).apply()
+                        isBookmarked = !isBookmarked
+                        bookmarksRevision++
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                ) {
+                    Text(if (isBookmarked) "إزالة من المحفوظات" else "إضافة إلى المحفوظات")
+                }
+            }
+        }
+    }
+}
+}chapter")
                 val reference = chapterReference(book.id, chapter)
                 var note by remember(book.id, chapter) {
                     mutableStateOf(preferences.getString(notePreferenceKey(book.id, chapter), "") ?: "")
