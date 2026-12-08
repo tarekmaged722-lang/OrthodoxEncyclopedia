@@ -78,7 +78,7 @@ private fun OrthodoxApp() {
                         val visible = sections.filter { it.title.contains(query, true) || it.subtitle.contains(query, true) }.let { if (selected == 1) it.filter { s -> s.title == "الكتاب المقدس" } else if (selected == 2) emptyList() else it }
                         LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 16.dp)) {
                             items(visible) { section ->
-                                Card(Modifier.fillMaxWidth(), onClick = { }) {
+                                Card(onClick = { }, modifier = Modifier.fillMaxWidth()) {
                                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                                         Icon(section.icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
                                         Spacer(Modifier.width(14.dp))
