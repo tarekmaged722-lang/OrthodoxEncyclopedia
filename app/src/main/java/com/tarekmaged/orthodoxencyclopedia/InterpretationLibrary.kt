@@ -115,16 +115,3 @@ fun InterpretationLibraryScreen(onBack: () -> Unit, modifier: Modifier = Modifie
         }
     }
 }
-}{entry.id}", entry.title)
-            Text(entry.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
-            Text(entry.passage, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
-            Text("السياق الكتابي", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
-            Text(entry.context, style = MaterialTheme.typography.bodyLarge)
-            Text("قراءة وتأمل", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
-            Text(entry.reflection, style = MaterialTheme.typography.bodyLarge)
-            Text("أسئلة للدراسة", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
-            Text(entry.questions, style = MaterialTheme.typography.bodyLarge)
-            Text("هذه ملاحظات دراسية تمهيدية وليست تفسيرًا آبائيًا موثقًا أو بديلًا عن النص الكتابي. ستُضاف إحالات تفصيلية إلى التفاسير والمراجع الكنسية عند توثيقها.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 16.dp))
-        }
-    }
-}
