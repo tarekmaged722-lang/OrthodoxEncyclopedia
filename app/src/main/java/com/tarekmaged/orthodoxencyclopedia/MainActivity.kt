@@ -43,6 +43,7 @@ private fun OrthodoxApp() {
     var selected by remember { mutableIntStateOf(0) }
     var query by remember { mutableStateOf("") }
     var dark by remember { mutableStateOf(false) }
+    var showSaintsLibrary by remember { mutableStateOf(false) }
     val colorScheme = if (dark) darkColorScheme(primary = androidx.compose.ui.graphics.Color(0xFFD7B56D)) else lightColorScheme(primary = androidx.compose.ui.graphics.Color(0xFF17365D), secondary = androidx.compose.ui.graphics.Color(0xFFB28A43))
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         MaterialTheme(colorScheme = colorScheme) {
@@ -55,14 +56,19 @@ private fun OrthodoxApp() {
                 },
                 bottomBar = {
                     NavigationBar {
-                        NavigationBarItem(selected == 0, { selected = 0 }, icon = { Icon(Icons.Default.Home, null) }, label = { Text("الرئيسية") })
-                        NavigationBarItem(selected == 1, { selected = 1 }, icon = { Icon(Icons.Default.MenuBook, null) }, label = { Text("الكتاب") })
-                        NavigationBarItem(selected == 2, { selected = 2 }, icon = { Icon(Icons.Default.Favorite, null) }, label = { Text("المفضلة") })
-                        NavigationBarItem(selected == 3, { selected = 3 }, icon = { Icon(Icons.Default.Settings, null) }, label = { Text("الإعدادات") })
+                        NavigationBarItem(selected == 0, { showSaintsLibrary = false; selected = 0 }, icon = { Icon(Icons.Default.Home, null) }, label = { Text("الرئيسية") })
+                        NavigationBarItem(selected == 1, { showSaintsLibrary = false; selected = 1 }, icon = { Icon(Icons.Default.MenuBook, null) }, label = { Text("الكتاب") })
+                        NavigationBarItem(selected == 2, { showSaintsLibrary = false; selected = 2 }, icon = { Icon(Icons.Default.Favorite, null) }, label = { Text("المفضلة") })
+                        NavigationBarItem(selected == 3, { showSaintsLibrary = false; selected = 3 }, icon = { Icon(Icons.Default.Settings, null) }, label = { Text("الإعدادات") })
                     }
                 }
             ) { padding ->
-                if (selected == 1) {
+                if (showSaintsLibrary) {
+                    SaintsLibraryScreen(
+                        onBack = { showSaintsLibrary = false },
+                        modifier = Modifier.padding(padding)
+                    )
+                } else if (selected == 1) {
                     BibleLibraryScreen(Modifier.padding(padding))
                 } else when (selected) {
                     3 -> Column(Modifier.fillMaxSize().padding(padding).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -80,7 +86,14 @@ private fun OrthodoxApp() {
                         val visible = sections.filter { it.title.contains(query, true) || it.subtitle.contains(query, true) }.let { if (selected == 1) it.filter { s -> s.title == "الكتاب المقدس" } else if (selected == 2) emptyList() else it }
                         LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 16.dp)) {
                             items(visible) { section ->
-                                Card(onClick = { }, modifier = Modifier.fillMaxWidth()) {
+                                Card(
+                                    onClick = {
+                                        if (section.title == "موسوعة القديسين") {
+                                            showSaintsLibrary = true
+                                        }
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
                                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                                         Icon(section.icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
                                         Spacer(Modifier.width(14.dp))
