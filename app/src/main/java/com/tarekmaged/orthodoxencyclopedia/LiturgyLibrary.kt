@@ -99,7 +99,7 @@ fun LiturgyLibraryScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
         } else {
             val entry = selected!!
-            FavoriteToggle("liturgy:${'
+            FavoriteToggle("liturgy:" + entry.id, entry.title)
             Text(entry.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
             Text(entry.summary, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp))
             Card(Modifier.fillMaxWidth().padding(top = 12.dp)) {
