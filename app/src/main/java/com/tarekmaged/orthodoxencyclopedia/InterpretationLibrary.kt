@@ -102,7 +102,7 @@ fun InterpretationLibraryScreen(onBack: () -> Unit, modifier: Modifier = Modifie
             }
         } else {
             val entry = selected!!
-            FavoriteToggle("interpretation:${'
+            FavoriteToggle("interpretation:" + entry.id, entry.title)
             Text(entry.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
             Text(entry.passage, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
             Text("السياق الكتابي", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
