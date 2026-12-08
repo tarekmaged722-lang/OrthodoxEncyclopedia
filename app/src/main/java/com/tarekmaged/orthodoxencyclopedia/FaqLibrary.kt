@@ -116,6 +116,19 @@ fun FaqLibraryScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
         } else {
             val entry = selected!!
+            FavoriteToggle("faq:${'
+            Text(entry.category, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
+            Text(entry.question, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
+            Card(Modifier.fillMaxWidth().padding(top = 12.dp)) {
+                Text(entry.answer, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(16.dp))
+            }
+            Text("مراجع ومواضع للدراسة", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
+            Text(entry.references)
+            Text("تنبيه: هذه إجابة تمهيدية. المسائل العقائدية والتاريخية المتخصصة تحتاج إلى الرجوع للمصادر الأصلية والمراجع الكنسية ومراجعة محرر متخصص.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 16.dp))
+        }
+    }
+}
+}{entry.id}", entry.question)
             Text(entry.category, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
             Text(entry.question, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
             Card(Modifier.fillMaxWidth().padding(top = 12.dp)) {
