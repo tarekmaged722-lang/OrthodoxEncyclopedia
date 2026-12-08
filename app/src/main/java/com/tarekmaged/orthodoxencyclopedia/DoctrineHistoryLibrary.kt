@@ -229,7 +229,7 @@ fun DoctrineHistoryLibraryScreen(
             }
         } else {
             val entry = selectedEntry!!
-            FavoriteToggle("study:${'
+            FavoriteToggle("study:" + entry.id, entry.title)
             Text(
                 entry.title,
                 style = MaterialTheme.typography.headlineSmall,
