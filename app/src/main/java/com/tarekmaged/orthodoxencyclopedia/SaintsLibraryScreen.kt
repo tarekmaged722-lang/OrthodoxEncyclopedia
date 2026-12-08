@@ -101,7 +101,7 @@ fun SaintsLibraryScreen(
             }
         } else {
             val saint = selectedSaint!!
-            FavoriteToggle("saint:${'
+            FavoriteToggle("saint:" + saint.id, saint.name)
             Text(
                 saint.name,
                 style = MaterialTheme.typography.headlineSmall,
