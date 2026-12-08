@@ -44,6 +44,7 @@ private fun OrthodoxApp() {
     var query by remember { mutableStateOf("") }
     var dark by remember { mutableStateOf(false) }
     var showSaintsLibrary by remember { mutableStateOf(false) }
+    var activeStudyLibrary by remember { mutableStateOf<String?>(null) }
     val colorScheme = if (dark) darkColorScheme(primary = androidx.compose.ui.graphics.Color(0xFFD7B56D)) else lightColorScheme(primary = androidx.compose.ui.graphics.Color(0xFF17365D), secondary = androidx.compose.ui.graphics.Color(0xFFB28A43))
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         MaterialTheme(colorScheme = colorScheme) {
@@ -63,7 +64,15 @@ private fun OrthodoxApp() {
                     }
                 }
             ) { padding ->
-                if (showSaintsLibrary) {
+                if (activeStudyLibrary != null) {
+                    val studyTitle = activeStudyLibrary!!
+                    DoctrineHistoryLibraryScreen(
+                        title = studyTitle,
+                        entries = if (studyTitle == "العقيدة الأرثوذكسية") OrthodoxStudyCatalog.doctrine else OrthodoxStudyCatalog.history,
+                        onBack = { activeStudyLibrary = null },
+                        modifier = Modifier.padding(padding)
+                    )
+                } else if (showSaintsLibrary) {
                     SaintsLibraryScreen(
                         onBack = { showSaintsLibrary = false },
                         modifier = Modifier.padding(padding)
@@ -88,8 +97,9 @@ private fun OrthodoxApp() {
                             items(visible) { section ->
                                 Card(
                                     onClick = {
-                                        if (section.title == "موسوعة القديسين") {
-                                            showSaintsLibrary = true
+                                        when (section.title) {
+                                            "موسوعة القديسين" -> showSaintsLibrary = true
+                                            "العقيدة الأرثوذكسية", "التاريخ الكنسي" -> activeStudyLibrary = section.title
                                         }
                                     },
                                     modifier = Modifier.fillMaxWidth()
