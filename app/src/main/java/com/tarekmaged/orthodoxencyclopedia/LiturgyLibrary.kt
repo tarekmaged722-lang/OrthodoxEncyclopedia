@@ -115,19 +115,3 @@ fun LiturgyLibraryScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         }
     }
 }
-}{entry.id}", entry.title)
-            Text(entry.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
-            Text(entry.summary, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp))
-            Card(Modifier.fillMaxWidth().padding(top = 12.dp)) {
-                Text(entry.details, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(16.dp))
-            }
-            Text("مواضع كتابية للدراسة", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
-            Text(entry.references)
-            Text("المصدر الكنسي", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 16.dp))
-            TextButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(entry.sourceUrl))) }) {
-                Text("فتح الموقع الرسمي للكنيسة القبطية الأرثوذكسية")
-            }
-            Text("هذه مادة تعريفية أولية وليست بديلًا عن الكتب الطقسية أو إرشاد الأب الكاهن. تُراجع مواعيد الأصوام والأعياد سنويًا وفق التقويم الكنسي.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
-        }
-    }
-}
