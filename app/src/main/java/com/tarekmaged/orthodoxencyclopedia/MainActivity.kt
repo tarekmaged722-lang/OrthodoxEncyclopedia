@@ -47,6 +47,7 @@ private fun OrthodoxApp() {
     var activeStudyLibrary by remember { mutableStateOf<String?>(null) }
     var showLiturgyLibrary by remember { mutableStateOf(false) }
     var showInterpretationLibrary by remember { mutableStateOf(false) }
+    var showFaqLibrary by remember { mutableStateOf(false) }
     val colorScheme = if (dark) darkColorScheme(primary = androidx.compose.ui.graphics.Color(0xFFD7B56D)) else lightColorScheme(primary = androidx.compose.ui.graphics.Color(0xFF17365D), secondary = androidx.compose.ui.graphics.Color(0xFFB28A43))
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         MaterialTheme(colorScheme = colorScheme) {
@@ -66,7 +67,12 @@ private fun OrthodoxApp() {
                     }
                 }
             ) { padding ->
-                if (showInterpretationLibrary) {
+                if (showFaqLibrary) {
+                    FaqLibraryScreen(
+                        onBack = { showFaqLibrary = false },
+                        modifier = Modifier.padding(padding)
+                    )
+                } else if (showInterpretationLibrary) {
                     InterpretationLibraryScreen(
                         onBack = { showInterpretationLibrary = false },
                         modifier = Modifier.padding(padding)
@@ -113,6 +119,7 @@ private fun OrthodoxApp() {
                                             "موسوعة القديسين" -> showSaintsLibrary = true
                                             "الطقوس والعبادة" -> showLiturgyLibrary = true
                                             "التفسير والتأملات" -> showInterpretationLibrary = true
+                                            "الأسئلة الشائعة" -> showFaqLibrary = true
                                             "العقيدة الأرثوذكسية", "التاريخ الكنسي" -> activeStudyLibrary = section.title
                                         }
                                     },
