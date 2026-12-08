@@ -62,7 +62,9 @@ private fun OrthodoxApp() {
                     }
                 }
             ) { padding ->
-                when (selected) {
+                if (selected == 1) {
+                    BibleLibraryScreen(Modifier.padding(padding))
+                } else when (selected) {
                     3 -> Column(Modifier.fillMaxSize().padding(padding).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         Text("الإعدادات", style = MaterialTheme.typography.headlineSmall)
                         Row(verticalAlignment = Alignment.CenterVertically) { Text("الوضع الليلي", Modifier.weight(1f)); Switch(dark, { dark = it }) }
